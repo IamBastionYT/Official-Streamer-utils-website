@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="StreamerUtils — a toolkit for a better Minecraft streaming experience.">
+  <title>StreamerUtils — Level up your stream</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080b14;--panel:#101727;--line:#26334b;--muted:#9baac2;--text:#f4f7ff;--cyan:#55e6ff;--purple:#a78bfa;--green:#78f0b2}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:radial-gradient(ellipse at 80% 0%,#18234a 0,transparent 34%),radial-gradient(ellipse at 10% 25%,#102b3b 0,transparent 30%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#080b14d9;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.09em}
+    .logo{width:38px;height:38px;border:1px solid #55e6ff88;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#15394a,#25194a);box-shadow:0 0 24px #55e6ff22;color:var(--cyan);font-weight:900}
+    .links{display:flex;gap:26px;color:var(--muted);font-size:14px}.links a:hover{color:var(--cyan)}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:10px;font-weight:800;font-size:14px;border:1px solid #55e6ff88;background:linear-gradient(110deg,#1b9cb6,#6550c9);box-shadow:0 8px 30px #32cce52a;color:white;transition:.2s}
+    .button:hover{transform:translateY(-2px);filter:brightness(1.12)}.button.secondary{background:#111a2b;border-color:var(--line);box-shadow:none;color:var(--text)}
+    .hero{padding:100px 0 76px;display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
+    .eyebrow{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+    h1{font-size:clamp(48px,7vw,78px);line-height:1.02;letter-spacing:-.055em;margin:18px 0 22px}
+    .gradient{background:linear-gradient(100deg,var(--cyan),#a78bfa 70%);background-clip:text;color:transparent}
+    .lead{max-width:580px;color:var(--muted);font-size:18px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .micro{font-size:12px;color:#74839d;margin-top:16px}
+    .screen{position:relative;border:1px solid #55e6ff55;border-radius:20px;padding:18px;background:linear-gradient(145deg,#111e32,#101020);box-shadow:0 0 70px #4c6bff20, inset 0 1px #ffffff12;transform:perspective(900px) rotateY(-5deg) rotateX(2deg)}
+    .screen:before{content:"";position:absolute;inset:-1px;border-radius:20px;background:linear-gradient(135deg,#55e6ff55,transparent 35%,#a78bfa55);z-index:-1;filter:blur(16px)}
+    .screen-top{display:flex;align-items:center;justify-content:space-between;color:#8797b2;font-size:11px;letter-spacing:.12em;padding:2px 4px 16px}
+    .dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#55e6ff}
+    .mock{border:1px solid #273651;background:#0a1020;border-radius:12px;padding:20px}
+    .mock-title{font-size:12px;color:var(--cyan);letter-spacing:.16em;font-weight:900}.mock h3{font-size:24px;margin:9px 0 4px}.mock p{color:var(--muted);font-size:13px;margin:0 0 18px}
+    .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:13px;border:1px solid #263650;border-radius:9px;background:#111b2e}.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:#899ab5}
+    section{padding:70px 0}.section-head{max-width:650px;margin-bottom:30px}.section-head h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;margin:8px 0}.section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--line);border-radius:14px;padding:24px;background:linear-gradient(145deg,#111a2a,#0c1220)}
+    .glyph{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#163348;color:var(--cyan);font-size:20px;margin-bottom:18px}.card h3{margin:0 0 8px}.card p{color:var(--muted);font-size:14px;margin:0}
+    .download{border:1px solid #55e6ff55;border-radius:18px;padding:34px;background:linear-gradient(115deg,#10283a,#171431 75%);display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .download h2{font-size:32px;line-height:1.15;margin:8px 0}.download p{color:var(--muted);margin:0}
+    .notice{font-size:12px;color:#8fa0ba;margin-top:12px}
+    footer{border-top:1px solid #ffffff12;padding:26px 0;color:#8290a8;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:70px;gap:38px}.screen{transform:none}.cards{grid-template-columns:1fr}.download{align-items:flex-start;flex-direction:column}.links{gap:14px}.links a:nth-child(3){display:none}}
+    @media(max-width:480px){.links{display:none}h1{font-size:49px}.wrap{width:min(100% - 28px,1120px)}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="#"><span class="logo">SU</span><span>STREAMER<span class="gradient">UTILS</span></span></a>
+  <div class="links"><a href="#features">Features</a><a href="#download">Download</a><a href="#about">About</a></div>
+  <a class="button secondary" href="#download">Get the mod ↗</a>
+</nav></div></header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">◆ The creator toolkit</div>
+      <h1>Level up<br>your <span class="gradient">stream.</span></h1>
+      <p class="lead">A Minecraft utility mod built to make your streaming setup smoother. Helpful tools, a clean experience, and more control while you play.</p>
+      <div class="actions"><a class="button" href="#download">↓ Explore downloads</a><a class="button secondary" href="#features">Discover features</a></div>
+      <div class="micro">MINECRAFT MOD · COMMUNITY PROJECT · FREE TO USE</div>
+    </div>
+    <div class="screen" aria-label="Decorative preview of a futuristic mod interface">
+      <div class="screen-top"><span>STREAMERUTILS // CONTROL PANEL</span><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="mock">
+        <div class="mock-title">SYSTEM ONLINE</div><h3>Your stream. Your setup.</h3><p>Utility dashboard preview — replace with a real mod screenshot.</p>
+        <div class="statgrid"><div class="stat"><b>01</b><span>MOD MODULES</span></div><div class="stat"><b>MC</b><span>MINECRAFT READY</span></div><div class="stat"><b>∞</b><span>YOUR WORKFLOW</span></div><div class="stat"><b>LIVE</b><span>STATUS</span></div></div>
+      </div>
+    </div>
+  </div>
+  <section id="features"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Built for your workflow</div><h2>Tools that stay <span class="gradient">out of your way.</span></h2><p>Use these cards to highlight the real features of your mod. The sample descriptions below are placeholders until you provide the feature list.</p></div>
+    <div class="cards">
+      <article class="card"><div class="glyph">⌘</div><h3>Quick controls</h3><p>Describe the shortcuts or in-game controls your mod adds here.</p></article>
+      <article class="card"><div class="glyph">◈</div><h3>Creator-focused</h3><p>Explain how StreamerUtils helps streamers, creators, or server players.</p></article>
+      <article class="card"><div class="glyph">⚡</div><h3>Lightweight</h3><p>Share compatibility, performance, and supported Minecraft versions here.</p></article>
+    </div>
+  </div></section>
+  <section id="download"><div class="wrap">
+    <div class="download"><div><div class="eyebrow">Ready when you are</div><h2>Get StreamerUtils.</h2><p>Downloads will appear here when your first release is ready.</p><div class="notice">No download is linked yet — add your mod file or release-page URL before publishing.</div></div><a class="button" href="mailto:YOUR-EMAIL@example.com?subject=StreamerUtils%20release%20notification">Release updates ↗</a></div>
+  </div></section>
+  <section id="about"><div class="wrap"><div class="section-head"><div class="eyebrow">About the project</div><h2>Made for the <span class="gradient">Minecraft community.</span></h2><p>StreamerUtils is an independent community project. Add your project description, credits, contact links, and any required mod-loader or dependency information here.</p></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 StreamerUtils. Independent community project.</span><span>Not affiliated with or endorsed by Mojang or Microsoft.</span></div></footer>
+</body></html>
